@@ -110,7 +110,7 @@
     }
     const sys = SYSTEMS[p.sys], rows = [['จำนวน', p.qty]].concat(p.code ? [['รหัสในภาพแยกชิ้น', p.code]] : [], p.spec, [['หน้าในไฟล์ PDF', p.page]]);
     info.innerHTML = `<div><p class="sys"><i class="dot" style="--c:${sys.color}"></i>${sys.th}</p><h2>${p.th}</h2><p class="en" lang="en">${p.en}</p></div>
-      <section><h3>หน้าที่</h3><p>${p.fn}</p></section><section><h3>ทำงานร่วมกับอะไร</h3><p>${p.link}</p></section><section><h3>อาการเมื่อเสีย</h3><p>${p.bad}</p></section>
+      <section><h3>หน้าที่</h3><p>${p.fn}</p></section><section><h3>ทำงานร่วมกับอะไร</h3><p>${p.link}</p></section><section><h3>อาการเมื่อเสียหรือเสื่อม</h3>${p.bad.map(b => `<p>${b}</p>`).join('')}</section>
       <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
       <div class="acts"><button class="btn" data-a="iso" aria-pressed="${S.iso}">ดูเฉพาะชิ้นนี้</button><button class="btn" data-a="zoom">ซูมไปที่ชิ้นนี้</button><button class="btn" data-a="hide">ซ่อนชิ้นนี้</button>${hid}<button class="btn" data-a="none">ยกเลิกการเลือก</button></div>`;
   }
