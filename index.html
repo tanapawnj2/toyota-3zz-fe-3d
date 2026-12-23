@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เครื่อง 3ZZ-FE แบบ 3D</title>
+<meta name="claude:search" content="โมเดล 3D เครื่องยนต์ Toyota 3ZZ-FE หมุนดูได้รอบ แตะชิ้นส่วนเพื่ออ่านชื่อ หน้าที่ อาการเสีย และค่าแรงขัน แยกชิ้น ผ่าครึ่ง และดูลูกสูบ วาล์ว โซ่ทำงานตามจังหวะ คล้ายภาพแยกชิ้นส่วนในคู่มือซ่อมแต่โต้ตอบได้">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* ผัง: รายชื่อชิ้นส่วน | เวที 3D พร้อมแถบควบคุม | รายละเอียดชิ้นที่เลือก */
+:root{
+  --bg:#e6eaed; --panel:#f6f8f9; --ink:#18222b; --muted:#566570; --line:#cbd3d9; --accent:#c8401c; --accent-ink:#fff; --stage1:#f3f6f8; --stage2:#cfd8de; --soft:#e3e9ed;
+  --display:"Bai Jamjuree","Leelawadee UI",Tahoma,sans-serif; --body:"IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10161b; --panel:#182027; --ink:#e6ecf0; --muted:#9aa9b4; --line:#2e3a44; --accent:#ff7a4d; --accent-ink:#1b0d07; --stage1:#51616d; --stage2:#26323b; --soft:#222d36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161b; --panel:#182027; --ink:#e6ecf0; --muted:#9aa9b4; --line:#2e3a44; --accent:#ff7a4d; --accent-ink:#1b0d07; --stage1:#51616d; --stage2:#26323b; --soft:#222d36; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--body);display:grid;grid-template-columns:270px minmax(0,1fr) 350px;height:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.3}
+aside{background:var(--panel);min-height:0;display:flex;flex-direction:column}
+#left{border-right:1px solid var(--line)} #right{border-left:1px solid var(--line)}
+#left header{padding:16px 16px 12px;display:grid;gap:10px}
+h1{font-size:20px;font-weight:700}
+#left header p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+#q{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+#list{overflow:auto;flex:1;padding:0 8px 16px}
+#list h3{font-size:13px;font-weight:600;padding:12px 8px 4px;display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--panel)}
+.dot{width:10px;height:10px;border-radius:2px;flex:none;background:var(--c)}
+#list button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px 5px 26px;border-radius:5px;line-height:1.4;font-size:14px}
+#list button small{display:block;color:var(--muted);font-size:12px}
+#list button:hover{background:var(--soft)}
+#list button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)} #list button[aria-current="true"] small{color:inherit}
+#none{padding:16px 10px;color:var(--muted)}
+main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#chips button{flex:none;display:flex;gap:7px;align-items:center;border:1px solid var(--line);background:none;border-radius:6px;padding:4px 10px;font-size:13px}
+#chips button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--stage1),var(--stage2));min-height:0}
+#stage canvas{position:absolute;inset:0;display:block;touch-action:none;outline-offset:-3px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:1px 7px;font-size:12px;line-height:1.55;border-left:3px solid var(--c)}
+.lb.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);font-size:13px;padding:3px 9px;border-radius:4px;display:none;white-space:nowrap;z-index:3}
+#cyc{position:absolute;left:12px;top:12px;display:none;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums}
+#cyc.show{display:grid;grid-template-columns:repeat(4,62px)}
+#cyc div{border-radius:4px;padding:3px 6px;border-top:4px solid var(--s,transparent);background:var(--soft)} #cyc b{display:block;font-family:var(--display);font-size:14px}
+#cyc p{grid-column:1/-1;margin:3px 0 0;color:var(--muted)}
+#compass{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--muted);text-align:right;line-height:1.45;pointer-events:none}
+#bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;background:var(--panel);border-top:1px solid var(--line);font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 12px} .seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.btn{border:1px solid var(--line);background:none;border-radius:6px;padding:6px 12px}
+.btn:hover,.seg button:not([aria-pressed="true"]):hover,#chips button:not([aria-pressed="true"]):hover{background:var(--soft)}
+.btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+#play{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);min-width:104px;font-weight:600}
+#play:hover{background:var(--accent);filter:brightness(1.08)}
+label.rg{display:flex;align-items:center;gap:8px} label.rg input{accent-color:var(--accent);width:130px} label.rg output{min-width:44px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#info{overflow:auto;padding:18px 18px 28px;flex:1;display:grid;gap:16px;align-content:start}
+#info h2{font-size:23px;font-weight:700}
+#info .en{color:var(--muted);margin:2px 0 0}
+#info .sys{display:flex;gap:8px;align-items:center;font-size:13px;margin:0 0 6px}
+#info section h3{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:2px} #info section p{margin:0}
+#info dl{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--line);font-size:14px}
+#info dt,#info dd{padding:6px 0;border-bottom:1px solid var(--line);margin:0;line-height:1.5} #info dt{color:var(--muted);padding-right:14px} #info dd{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:13px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:12px;margin:0}
+#info ol{margin:0;padding-left:20px}
+@media (max-width:1180px){body{grid-template-columns:230px minmax(0,1fr) 300px}}
+@media (max-width:900px){
+  html,body{height:auto} body{display:flex;flex-direction:column}
+  main{order:1;height:78vh;height:78dvh;position:sticky;top:0;z-index:2;grid-template-rows:auto minmax(0,1fr) auto;height:min(78dvh,680px);position:static} #right{order:2;border:0;border-top:1px solid var(--line)} #left{order:3;border:0;border-top:1px solid var(--line)}
+  #list,#info{overflow:visible} #list h3{position:static} #bar{gap:8px 10px;padding:8px 10px;font-size:13px} label.rg input{width:92px} .seg button,.btn{padding:6px 9px} #compass{display:none}
+  #cyc.show{grid-template-columns:repeat(4,54px)} #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+}
+</style>
+</head>
+<body>
+<aside id="left">
+  <header>
+    <h1>เครื่อง 3ZZ-FE แบบ 3D</h1>
+    <p>Corolla Altis 1.6 (ZZE121) เกียร์ธรรมดา</p>
+    <input id="q" type="search" placeholder="ค้นหาชื่อไทย อังกฤษ หรือรหัส" aria-label="ค้นหาชิ้นส่วน">
+  </header>
+  <nav id="list" aria-label="รายชื่อชิ้นส่วน"></nav>
+</aside>
+<main>
+  <div id="chips" role="group" aria-label="เลือกดูทีละระบบ"></div>
+  <div id="stage">
+    <div id="labels"></div>
+    <div id="cyc" aria-hidden="true"></div>
+    <div id="compass">ลากเพื่อหมุน เลื่อนล้อเมาส์เพื่อซูม คลิกขวาลากเพื่อเลื่อน<br><span id="face"></span></div>
+    <div id="tip"></div>
+  </div>
+  <div id="bar">
+    <button id="play" class="btn" aria-pressed="false">เดินเครื่อง</button>
+    <label class="rg">ความเร็ว <input id="rpm" type="range" min="4" max="90" value="22"><output id="rpmO"></output></label>
+    <label class="rg">แยกชิ้น <input id="ex" type="range" min="0" max="100" value="0"><output id="exO">0%</output></label>
+    <div class="seg" id="mode" role="group" aria-label="การมองเห็น">
+      <button data-m="solid" aria-pressed="true">ปกติ</button><button data-m="cut" aria-pressed="false">ผ่าครึ่ง</button><button data-m="xray" aria-pressed="false">โปร่งใส</button>
+    </div>
+    <button class="btn" id="lab" aria-pressed="true">ป้ายชื่อ</button>
+    <button class="btn" id="col" aria-pressed="false">สีตามระบบ</button>
+    <button class="btn" id="home">เริ่มมุมมองใหม่</button>
+  </div>
+</main>
+<aside id="right"><div id="info" aria-live="polite"></div></aside>
+<script src="three.js"></script>
+<script src="parts.js"></script>
+<script src="engine.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
